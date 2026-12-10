@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Жаңа черновикті бірден жіберу (тест)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,6 +30,7 @@ jobs:
           OWNER_ID: ${{ secrets.OWNER_ID }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          FORCE: ${{ inputs.force && '1' || '' }}
         run: python bot.py
       - name: Save state
         run: |

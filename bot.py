@@ -1,7 +1,7 @@
 """Facts bot: sends a draft to the owner in Telegram, publishes on approval
 to the Telegram channel and Threads. Runs from GitHub Actions every ~15 min.
 Only standard library is used. All secrets come from environment variables."""
-import json, os, sys, urllib.parse, urllib.request
+import json, os, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 TG_TOKEN = os.environ["TG_TOKEN"]
@@ -51,6 +51,7 @@ def post_threads(text):
     r = call(f"{base}/threads", {"media_type": "TEXT", "text": text[:500], "access_token": THREADS_TOKEN})
     if "id" not in r:
         return "Threads қате (контейнер)"
+    time.sleep(30)  # Threads recommends waiting before publishing a container
     r2 = call(f"{base}/threads_publish", {"creation_id": r["id"], "access_token": THREADS_TOKEN})
     return "ok" if "id" in r2 else "Threads қате (жариялау)"
 
@@ -85,8 +86,10 @@ def handle_updates(s):
 
 
 def maybe_draft(s):
-    if s["pending"]:
-        return
+    p = s["pending"]
+    if p and time.time() - p.get("ts", 0) < 6 * 3600:
+        return  # a draft is still waiting for approval
+    s["pending"] = None  # unanswered drafts expire after 6 hours
     now = datetime.now(TZ)
     for h in SLOT_HOURS:
         key = f"{now:%Y-%m-%d}@{h}"
@@ -101,7 +104,7 @@ def maybe_draft(s):
             kb = {"inline_keyboard": [[{"text": "✅ Жариялау", "callback_data": f"ok:{pid}"},
                                        {"text": "❌ Өткізу", "callback_data": f"no:{pid}"}]]}
             tg("sendMessage", chat_id=OWNER_ID, text=f"Черновик:\n\n{text}", reply_markup=kb)
-            s["pending"] = {"id": pid, "text": text}
+            s["pending"] = {"id": pid, "text": text, "ts": time.time()}
             s["next_index"] += 1
             s["done"] = (s["done"] + [key])[-10:]
             return

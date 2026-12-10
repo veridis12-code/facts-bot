@@ -1,7 +1,7 @@
 """Facts bot: sends a draft to the owner in Telegram, publishes on approval
 to the Telegram channel and Threads. Runs from GitHub Actions every ~15 min.
 Only standard library is used. All secrets come from environment variables."""
-import json, os, sys, time, urllib.parse, urllib.request
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 TG_TOKEN = os.environ["TG_TOKEN"]
@@ -19,7 +19,12 @@ def call(url, data=None):
     try:
         with urllib.request.urlopen(urllib.request.Request(url, body), timeout=30) as r:
             return json.load(r)
-    except Exception as e:  # never print the URL: it contains the token
+    except urllib.error.HTTPError as e:  # never print the URL: it contains the token
+        try:
+            return json.load(e)
+        except Exception:
+            return {"ok": False, "error": f"HTTP {e.code}"}
+    except Exception as e:
         return {"ok": False, "error": type(e).__name__}
 
 
@@ -62,6 +67,11 @@ def publish(text):
 
 def handle_updates(s):
     r = tg("getUpdates", offset=s["offset"], timeout=0, allowed_updates=["callback_query"])
+    if not r.get("ok"):
+        print("getUpdates error:", r.get("description") or r.get("error"))
+        tg("deleteWebhook")  # a webhook on this token blocks getUpdates
+        r = tg("getUpdates", offset=s["offset"], timeout=0, allowed_updates=["callback_query"])
+    print("updates:", len(r.get("result", [])), "ok:", r.get("ok"))
     for u in r.get("result", []):
         s["offset"] = u["update_id"] + 1
         cq = u.get("callback_query")

@@ -14,10 +14,10 @@ TZ = timezone(timedelta(hours=5))               # Almaty / UTC+5
 STATE_FILE, FACTS_FILE = "state.json", "facts.txt"
 
 
-def call(url, data=None):
+def call(url, data=None, t=30):
     body = urllib.parse.urlencode(data).encode() if data is not None else None
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, body), timeout=30) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, body), timeout=t) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:  # never print the URL: it contains the token
         try:
@@ -28,9 +28,9 @@ def call(url, data=None):
         return {"ok": False, "error": type(e).__name__}
 
 
-def tg(method, **params):
+def tg(method, _t=30, **params):
     p = {k: (json.dumps(v) if isinstance(v, (dict, list)) else v) for k, v in params.items()}
-    return call(f"https://api.telegram.org/bot{TG_TOKEN}/{method}", p)
+    return call(f"https://api.telegram.org/bot{TG_TOKEN}/{method}", p, _t)
 
 
 def load_state():
@@ -65,12 +65,14 @@ def publish(text):
     return "Threads: " + post_threads(text)
 
 
-def handle_updates(s):
-    r = tg("getUpdates", offset=s["offset"], timeout=0, allowed_updates=["callback_query"])
+def handle_updates(s, wait=0):
+    """wait > 0 = long polling: Telegram answers as soon as a button is pressed."""
+    r = tg("getUpdates", _t=wait + 15, offset=s["offset"], timeout=wait, allowed_updates=["callback_query"])
     if not r.get("ok"):
         print("getUpdates error:", r.get("description") or r.get("error"))
         tg("deleteWebhook")  # a webhook on this token blocks getUpdates
-        r = tg("getUpdates", offset=s["offset"], timeout=0, allowed_updates=["callback_query"])
+        time.sleep(3)
+        r = tg("getUpdates", _t=wait + 15, offset=s["offset"], timeout=wait, allowed_updates=["callback_query"])
     print("updates:", len(r.get("result", [])), "ok:", r.get("ok"))
     for u in r.get("result", []):
         s["offset"] = u["update_id"] + 1
@@ -123,11 +125,16 @@ def maybe_draft(s, force=False):
 
 if __name__ == "__main__":
     st = load_state()
-    handle_updates(st)
     force = os.environ.get("FORCE") == "1"
-    maybe_draft(st, force)
     if force:
         info = tg("getWebhookInfo").get("result", {})
         print("webhook url set:", bool(info.get("url")), "| last error:", info.get("last_error_message"))
-    save_state(st)
+    deadline = time.time() + 8 * 60  # while a draft waits for approval, listen up to 8 minutes
+    while True:
+        handle_updates(st, wait=25 if st["pending"] else 0)
+        maybe_draft(st, force)
+        force = False
+        save_state(st)
+        if not st["pending"] or time.time() > deadline:
+            break
     sys.exit(0)

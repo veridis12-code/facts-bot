@@ -1,7 +1,11 @@
-"""Facts bot: sends a draft to the owner in Telegram, publishes on approval
-to the Telegram channel and Threads. Runs from GitHub Actions every ~15 min.
-Only standard library is used. All secrets come from environment variables."""
-import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+"""Facts bot: sends a draft (photo + source) to the owner in Telegram and, after
+approval, publishes it to Threads. Runs from GitHub Actions.
+Only the standard library is used. Secrets come from environment variables.
+
+facts.txt line format:   fact text | source URL | image
+  image = direct image URL (jpg/png)  or  wiki:Article_Title (main image of that
+  English Wikipedia article). Image is optional. Source is strongly recommended."""
+import hashlib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 TG_TOKEN = os.environ["TG_TOKEN"]
@@ -12,12 +16,14 @@ THREADS_USER_ID = os.environ.get("THREADS_USER_ID", "")
 SLOT_HOURS = [9, 18]                            # local time, 2 posts/day
 TZ = timezone(timedelta(hours=5))               # Almaty / UTC+5
 STATE_FILE, FACTS_FILE = "state.json", "facts.txt"
+UA = "FactsBot/1.0 (personal Threads facts account)"
 
 
 def call(url, data=None, t=30):
     body = urllib.parse.urlencode(data).encode() if data is not None else None
+    req = urllib.request.Request(url, body, headers={"User-Agent": UA})
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, body), timeout=t) as r:
+        with urllib.request.urlopen(req, timeout=t) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:  # never print the URL: it contains the token
         try:
@@ -45,24 +51,94 @@ def save_state(s):
 
 
 def load_facts():
-    lines = open(FACTS_FILE, encoding="utf-8").read().splitlines()
-    return [l.strip() for l in lines if l.strip() and not l.startswith("#")]
+    items = []
+    for line in open(FACTS_FILE, encoding="utf-8").read().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split("|")]
+        parts += [""] * (3 - len(parts))
+        items.append({"fact": parts[0], "source": parts[1], "image": parts[2]})
+    return items
 
 
-def post_threads(text):
-    if not (THREADS_TOKEN and THREADS_USER_ID):
-        return "Threads баптаулары жоқ"
+def fact_id(item):
+    return hashlib.sha1(item["fact"].encode("utf-8")).hexdigest()[:10]
+
+
+def resolve_image(spec):
+    """Returns (image_url or None, credit text)."""
+    if not spec:
+        return None, ""
+    if not spec.startswith("wiki:"):
+        return spec, ""
+    title = urllib.parse.quote(spec[5:].strip().replace(" ", "_"), safe="")
+    j = call(f"https://en.wikipedia.org/api/rest_v1/page/summary/{title}")
+    orig, thumb = j.get("originalimage") or {}, j.get("thumbnail") or {}
+    if thumb and orig.get("width", 0) >= 1000:
+        url = re.sub(r"/\d+px-", "/1000px-", thumb["source"])
+    else:
+        url = orig.get("source")
+    if not url or url.lower().endswith(".svg"):
+        return None, ""
+    return url, "📷 Wikipedia / Wikimedia Commons"
+
+
+def compose(item, credit, limit):
+    tail = ""
+    if item["source"]:
+        tail += f"\n\nДереккөз: {item['source']}"
+    if credit:
+        tail += f"\n{credit}"
+    fact = item["fact"]
+    if len(fact) + len(tail) > limit:
+        fact = fact[: limit - len(tail) - 1] + "…"
+    return fact + tail
+
+
+def api_error(r):
+    e = r.get("error")
+    if isinstance(e, dict):
+        return f"{e.get('code')} {e.get('message')}"[:250]
+    return str(e)[:250]
+
+
+def threads_post(text, image):
     base = f"https://graph.threads.net/v1.0/{THREADS_USER_ID}"
-    r = call(f"{base}/threads", {"media_type": "TEXT", "text": text[:500], "access_token": THREADS_TOKEN})
+    data = {"media_type": "IMAGE" if image else "TEXT", "text": text, "access_token": THREADS_TOKEN}
+    if image:
+        data["image_url"] = image
+    r = call(f"{base}/threads", data)
     if "id" not in r:
-        return "Threads қате (контейнер)"
+        return None, "контейнер: " + api_error(r)
     time.sleep(30)  # Threads recommends waiting before publishing a container
     r2 = call(f"{base}/threads_publish", {"creation_id": r["id"], "access_token": THREADS_TOKEN})
-    return "ok" if "id" in r2 else "Threads қате (жариялау)"
+    if "id" not in r2:
+        return None, "жариялау: " + api_error(r2)
+    return r2["id"], ""
 
 
-def publish(text):
-    return "Threads: " + post_threads(text)
+def publish(p):
+    if not (THREADS_TOKEN and THREADS_USER_ID):
+        return "Threads баптаулары жоқ"
+    text = p["threads_text"]
+    pid, err = threads_post(text, p.get("image"))
+    if pid:
+        return "Threads: ok"
+    if p.get("image"):  # image problem? retry once as a text post
+        pid, err2 = threads_post(text, None)
+        if pid:
+            return f"Threads: ok (суретсіз, сурет қатесі — {err})"
+        err = f"{err} | суретсіз: {err2}"
+    return "Threads қате (" + err + ")"
+
+
+def edit_message(msg, text):
+    text = text[:1000]
+    if msg.get("photo"):
+        tg("editMessageCaption", chat_id=msg["chat"]["id"], message_id=msg["message_id"], caption=text)
+    else:
+        tg("editMessageText", chat_id=msg["chat"]["id"], message_id=msg["message_id"], text=text)
 
 
 def handle_updates(s, wait=0):
@@ -87,14 +163,34 @@ def handle_updates(s, wait=0):
             continue
         s["pending"] = None
         if action == "ok":
-            tg("answerCallbackQuery", callback_query_id=cq["id"], text="Жарияланды")
-            report = publish(p["text"])
-            tg("editMessageText", chat_id=msg["chat"]["id"], message_id=msg["message_id"],
-               text=f"✅ Мақұлданды\n{report}")
+            tg("answerCallbackQuery", callback_query_id=cq["id"], text="Жарияланып жатыр…")
+            report = publish(p)
+            edit_message(msg, f"✅ Мақұлданды\n{report}")
+            if not report.startswith("Threads: ok"):  # fallback: owner can paste it manually
+                tg("sendMessage", chat_id=OWNER_ID, text="Threads-ке қолмен салу үшін мәтін:\n\n" + p["threads_text"])
         else:
             tg("answerCallbackQuery", callback_query_id=cq["id"], text="Өткізілді")
-            tg("editMessageText", chat_id=msg["chat"]["id"], message_id=msg["message_id"],
-               text="❌ Өткізіп жіберілді")
+            edit_message(msg, "❌ Өткізіп жіберілді")
+
+
+def send_draft(s, item):
+    image, credit = resolve_image(item["image"])
+    text = compose(item, credit, 500)
+    warn = "" if item["source"] else "⚠️ ДЕРЕККӨЗ ЖОҚ — жарияламай тұрып тексеріңіз!\n\n"
+    pid = datetime.now(TZ).strftime("%H%M%S")
+    kb = {"inline_keyboard": [[{"text": "✅ Жариялау", "callback_data": f"ok:{pid}"},
+                               {"text": "❌ Өткізу", "callback_data": f"no:{pid}"}]]}
+    preview = f"Черновик:\n\n{warn}{text}"[:1000]
+    sent = {}
+    if image:
+        sent = tg("sendPhoto", chat_id=OWNER_ID, photo=image, caption=preview, reply_markup=kb)
+        if not sent.get("ok"):
+            print("sendPhoto error:", sent.get("description") or sent.get("error"))
+            image = None
+            preview += "\n\n(сурет жүктелмеді, мәтін ғана)"
+    if not image:
+        tg("sendMessage", chat_id=OWNER_ID, text=preview, reply_markup=kb)
+    s["pending"] = {"id": pid, "threads_text": text, "image": image, "ts": time.time()}
 
 
 def maybe_draft(s, force=False):
@@ -106,18 +202,16 @@ def maybe_draft(s, force=False):
     for h in SLOT_HOURS:
         key = f"{now:%Y-%m-%d}@{h}"
         if force or (now.hour >= h and key not in s["done"]):
-            facts = load_facts()
-            if s["next_index"] >= len(facts):
+            posted = s.setdefault("posted", [])
+            fresh = [f for f in load_facts() if fact_id(f) not in posted]
+            if not fresh:
                 tg("sendMessage", chat_id=OWNER_ID, text="facts.txt аяқталды, жаңа деректер қосыңыз.")
                 s["done"].append(key)
                 return
-            text = facts[s["next_index"]]
-            pid = now.strftime("%H%M%S")
-            kb = {"inline_keyboard": [[{"text": "✅ Жариялау", "callback_data": f"ok:{pid}"},
-                                       {"text": "❌ Өткізу", "callback_data": f"no:{pid}"}]]}
-            tg("sendMessage", chat_id=OWNER_ID, text=f"Черновик:\n\n{text}", reply_markup=kb)
-            s["pending"] = {"id": pid, "text": text, "ts": time.time()}
-            s["next_index"] += 1
+            item = fresh[0]
+            posted.append(fact_id(item))
+            s["posted"] = posted[-500:]
+            send_draft(s, item)
             if not force:
                 s["done"] = (s["done"] + [key])[-10:]
             return

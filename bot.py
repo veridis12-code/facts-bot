@@ -14,6 +14,7 @@ THREADS_TOKEN = os.environ.get("THREADS_TOKEN", "")
 THREADS_USER_ID = os.environ.get("THREADS_USER_ID", "")
 
 SLOT_HOURS = [9, 18]                            # local time, 2 posts/day
+PREPARE_HOUR = 8                                # at 08:00 both posts are sent for one approval
 TZ = timezone(timedelta(hours=5))               # Almaty / UTC+5
 STATE_FILE, FACTS_FILE = "state.json", "facts.txt"
 UA = "FactsBot/1.0 (personal Threads facts account)"
@@ -43,7 +44,7 @@ def load_state():
     try:
         return json.load(open(STATE_FILE, encoding="utf-8"))
     except FileNotFoundError:
-        return {"offset": 0, "pending": None, "next_index": 0, "done": []}
+        return {"offset": 0, "day": None, "posted": []}
 
 
 def save_state(s):
@@ -141,6 +142,30 @@ def edit_message(msg, text):
         tg("editMessageText", chat_id=msg["chat"]["id"], message_id=msg["message_id"], text=text)
 
 
+def edit_ctl(msg, text):
+    tg("editMessageText", chat_id=msg["chat"]["id"], message_id=msg["message_id"], text=text)
+
+
+def run_due(s):
+    """Publishes the approved posts whose time has come. Safe to call repeatedly."""
+    d = s.get("day")
+    now = datetime.now(TZ)
+    if not d or d["date"] != f"{now:%Y-%m-%d}" or not d["approved"] or d["skipped"]:
+        return
+    for it in d["items"]:
+        if now.hour < it["hour"] or it["done"] or it["tries"] >= 3:
+            continue
+        it["tries"] += 1
+        report = publish(it)
+        if report.startswith("Threads: ok"):
+            it["done"] = True
+            tg("sendMessage", chat_id=OWNER_ID, text=f"✅ {it['hour']}:00 жарияланды. {report}")
+        else:
+            tg("sendMessage", chat_id=OWNER_ID, text=f"⚠️ {it['hour']}:00: {report}")
+            if it["tries"] >= 3:
+                tg("sendMessage", chat_id=OWNER_ID, text="Threads-ке қолмен салу үшін мәтін:\n\n" + it["threads_text"])
+
+
 def handle_updates(s, wait=0):
     """wait > 0 = long polling: Telegram answers as soon as a button is pressed."""
     r = tg("getUpdates", _t=wait + 15, offset=s["offset"], timeout=wait, allowed_updates=["callback_query"])
@@ -155,66 +180,63 @@ def handle_updates(s, wait=0):
         cq = u.get("callback_query")
         if not cq or cq["from"]["id"] != OWNER_ID:
             continue  # ignore everyone except the owner
-        action, _, pid = cq["data"].partition(":")
-        p = s["pending"]
-        msg = cq["message"]
-        if not p or p["id"] != pid:
-            tg("answerCallbackQuery", callback_query_id=cq["id"], text="Ескірген черновик")
+        action, _, date = cq["data"].partition(":")
+        d = s.get("day")
+        if not d or d["date"] != date or action not in ("dayok", "dayno"):
+            tg("answerCallbackQuery", callback_query_id=cq["id"], text="Ескірген пакет")
             continue
-        s["pending"] = None
-        if action == "ok":
-            tg("answerCallbackQuery", callback_query_id=cq["id"], text="Жарияланып жатыр…")
-            report = publish(p)
-            edit_message(msg, f"✅ Мақұлданды\n{report}")
-            if not report.startswith("Threads: ok"):  # fallback: owner can paste it manually
-                tg("sendMessage", chat_id=OWNER_ID, text="Threads-ке қолмен салу үшін мәтін:\n\n" + p["threads_text"])
+        if action == "dayok":
+            d["approved"], d["skipped"] = True, False
+            tg("answerCallbackQuery", callback_query_id=cq["id"], text="Мақұлданды")
+            edit_ctl(cq["message"], "✅ Мақұлданды: 09:00 және 18:00 Threads-ке жарияланады.")
         else:
+            d["approved"], d["skipped"] = False, True
             tg("answerCallbackQuery", callback_query_id=cq["id"], text="Өткізілді")
-            edit_message(msg, "❌ Өткізіп жіберілді")
+            edit_ctl(cq["message"], "❌ Бүгін жарияланбайды.")
+    run_due(s)
 
 
-def send_draft(s, item):
+def send_item(item, n):
     image, credit = resolve_image(item["image"])
     text = compose(item, credit, 500)
-    warn = "" if item["source"] else "⚠️ ДЕРЕККӨЗ ЖОҚ — жарияламай тұрып тексеріңіз!\n\n"
-    pid = datetime.now(TZ).strftime("%H%M%S")
-    kb = {"inline_keyboard": [[{"text": "✅ Жариялау", "callback_data": f"ok:{pid}"},
-                               {"text": "❌ Өткізу", "callback_data": f"no:{pid}"}]]}
-    preview = f"Черновик:\n\n{warn}{text}"[:1000]
-    sent = {}
+    warn = "" if item["source"] else "⚠️ ДЕРЕККӨЗ ЖОҚ — тексеріңіз!\n\n"
+    preview = f"{'🌅' if n == 0 else '🌆'} {SLOT_HOURS[n]}:00\n\n{warn}{text}"[:1000]
     if image:
-        sent = tg("sendPhoto", chat_id=OWNER_ID, photo=image, caption=preview, reply_markup=kb)
+        sent = tg("sendPhoto", chat_id=OWNER_ID, photo=image, caption=preview)
         if not sent.get("ok"):
             print("sendPhoto error:", sent.get("description") or sent.get("error"))
             image = None
             preview += "\n\n(сурет жүктелмеді, мәтін ғана)"
     if not image:
-        tg("sendMessage", chat_id=OWNER_ID, text=preview, reply_markup=kb)
-    s["pending"] = {"id": pid, "threads_text": text, "image": image, "ts": time.time()}
+        tg("sendMessage", chat_id=OWNER_ID, text=preview)
+    return {"hour": SLOT_HOURS[n], "threads_text": text, "image": image, "done": False, "tries": 0}
 
 
-def maybe_draft(s, force=False):
-    p = s["pending"]
-    if not force and p and time.time() - p.get("ts", 0) < 6 * 3600:
-        return  # a draft is still waiting for approval
-    s["pending"] = None  # unanswered drafts expire after 6 hours
+def prepare_day(s, force=False):
+    """At 08:00 sends today's 2 facts and ONE approval message for both."""
     now = datetime.now(TZ)
-    for h in SLOT_HOURS:
-        key = f"{now:%Y-%m-%d}@{h}"
-        if force or (now.hour >= h and key not in s["done"]):
-            posted = s.setdefault("posted", [])
-            fresh = [f for f in load_facts() if fact_id(f) not in posted]
-            if not fresh:
-                tg("sendMessage", chat_id=OWNER_ID, text="facts.txt аяқталды, жаңа деректер қосыңыз.")
-                s["done"].append(key)
-                return
-            item = fresh[0]
-            posted.append(fact_id(item))
-            s["posted"] = posted[-500:]
-            send_draft(s, item)
-            if not force:
-                s["done"] = (s["done"] + [key])[-10:]
+    date = f"{now:%Y-%m-%d}"
+    d = s.get("day")
+    if not force and (now.hour < PREPARE_HOUR or (d and d["date"] == date)):
+        return
+    posted = s.setdefault("posted", [])
+    fresh = [f for f in load_facts() if fact_id(f) not in posted]
+    if len(fresh) < len(SLOT_HOURS):
+        tg("sendMessage", chat_id=OWNER_ID, text="facts.txt аяқталуға жақын, жаңа деректер қосыңыз.")
+        if not fresh:
+            s["day"] = {"date": date, "approved": False, "skipped": True, "items": []}
             return
+    items = []
+    for n, f in enumerate(fresh[: len(SLOT_HOURS)]):
+        posted.append(fact_id(f))
+        items.append(send_item(f, n))
+    s["posted"] = posted[-1000:]
+    kb = {"inline_keyboard": [[{"text": "✅ Екеуін мақұлдау", "callback_data": f"dayok:{date}"}],
+                              [{"text": "❌ Бүгін жарияламау", "callback_data": f"dayno:{date}"}]]}
+    r = tg("sendMessage", chat_id=OWNER_ID, reply_markup=kb,
+           text="📅 Бүгінгі 2 дерек (09:00 және 18:00). Мақұлдасаң, екеуі де өз уақытында жарияланады.")
+    s["day"] = {"date": date, "approved": False, "skipped": False, "items": items,
+                "ctl": r.get("result", {}).get("message_id")}
 
 
 if __name__ == "__main__":
@@ -223,12 +245,17 @@ if __name__ == "__main__":
     if force:
         info = tg("getWebhookInfo").get("result", {})
         print("webhook url set:", bool(info.get("url")), "| last error:", info.get("last_error_message"))
-    deadline = time.time() + 8 * 60  # while a draft waits for approval, listen up to 8 minutes
+    deadline = time.time() + 8 * 60  # while approval is awaited, listen up to 8 minutes
     while True:
-        handle_updates(st, wait=25 if st["pending"] else 0)
-        maybe_draft(st, force)
+        prepare_day(st, force)
         force = False
+        d = st.get("day")
+        waiting = bool(d and not d["approved"] and not d["skipped"] and d["date"] == f"{datetime.now(TZ):%Y-%m-%d}")
+        handle_updates(st, wait=25 if waiting else 0)
+        run_due(st)
         save_state(st)
-        if not st["pending"] or time.time() > deadline:
+        d = st.get("day")
+        still = bool(d and not d["approved"] and not d["skipped"] and d["date"] == f"{datetime.now(TZ):%Y-%m-%d}")
+        if not still or time.time() > deadline:
             break
     sys.exit(0)

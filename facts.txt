@@ -30,3 +30,133 @@
 # 🐨 Білесің бе? Коаланың саусақ іздері адамдікіне өте ұқсас. | | wiki:Koala
 # 🐯 Білесің бе? Жолбарыстың терісі де жолақты. | | wiki:Tiger
 # 🌱 Білесің бе? Оттегінің кемінде жартысын мұхиттағы микроскопиялық өсімдіктер береді. | | wiki:Phytoplankton
+
+# ---------- 2 айлық қор: ашық дереккөз (Wikipedia мақаласы) ----------
+# Ресми ұйымның (NASA, ЮНЕСКО т.б.) беті бар болса, соны Wikipedia сілтемесінің орнына қоюға болады.
+
+# ---- Ғарыш ----
+🪐 Білесің бе? Юпитер — Күн жүйесіндегі ең үлкен планета. Оның көлеміне 1300-ден астам Жер сыйып кетер еді. | https://en.wikipedia.org/wiki/Jupiter | wiki:Jupiter
+🌙 Білесің бе? Ай Жерден жыл сайын шамамен 3,8 см-ге алыстап барады. | https://en.wikipedia.org/wiki/Moon | wiki:Moon
+🌋 Білесің бе? Марстағы Олимп тауы — Күн жүйесіндегі ең биік тау. Биіктігі шамамен 22 км, яғни Эверестен шамамен 2,5 есе биік. | https://en.wikipedia.org/wiki/Olympus_Mons | wiki:Olympus_Mons
+🔵 Білесің бе? Нептунның бір жылы Жердің шамамен 165 жылына тең: ол Күнді бір айналуға осыншама уақыт жұмсайды. | https://en.wikipedia.org/wiki/Neptune | wiki:Neptune
+🔥 Білесің бе? Венера — Күн жүйесіндегі ең ыстық планета, бетінің температурасы шамамен 465 °C. Ол Меркурийден де ыстық. | https://en.wikipedia.org/wiki/Venus | wiki:Venus
+☀️ Білесің бе? Күн — Күн жүйесі массасының 99%-дан астамын құрайды. | https://en.wikipedia.org/wiki/Sun | wiki:Sun
+👨‍🚀 Білесің бе? Юрий Гагарин 1961 жылы 12 сәуірде ғарышқа ұшқан алғашқы адам болды. Ұшу 108 минутқа жуық созылды. | https://en.wikipedia.org/wiki/Yuri_Gagarin | wiki:Yuri_Gagarin
+🚀 Білесің бе? Байқоңыр — әлемдегі алғашқы және ең ірі ғарыш айлағы. Ол Қазақстанда орналасқан. | https://en.wikipedia.org/wiki/Baikonur_Cosmodrome | wiki:Baikonur_Cosmodrome
+🛰️ Білесің бе? Халықаралық ғарыш станциясы Жерді шамамен 90 минутта бір рет айналады, яғни тәулігіне 15–16 рет. | https://en.wikipedia.org/wiki/International_Space_Station | wiki:International_Space_Station
+🌑 Білесің бе? 1969 жылы Нил Армстронг Ай бетіне қадам басқан алғашқы адам болды. Ай бетінде атмосфера жоқ, сондықтан іздер ұзақ сақталады. | https://en.wikipedia.org/wiki/Apollo_11 | wiki:Apollo_11
+🔴 Білесің бе? Марстың екі серігі бар: Фобос және Деймос. | https://en.wikipedia.org/wiki/Mars | wiki:Mars
+🌀 Білесің бе? Юпитердегі Үлкен қызыл дақ — ғасырлар бойы тоқтамай келе жатқан дауыл. Оның ені Жердің диаметрінен үлкен. | https://en.wikipedia.org/wiki/Great_Red_Spot | wiki:Great_Red_Spot
+🛸 Білесің бе? «Вояджер-1» — адам жасаған Жерден ең алыс аппарат. Ол жұлдызаралық кеңістікке 2012 жылы шықты. | https://en.wikipedia.org/wiki/Voyager_1 | wiki:Voyager_1
+🌌 Білесің бе? Ғаламның жасы шамамен 13,8 миллиард жыл деп есептеледі. | https://en.wikipedia.org/wiki/Age_of_the_universe | wiki:Universe
+⚫ Білесің бе? Қара тесіктің тартылыс күші сонша күшті, одан жарық та шыға алмайды. | https://en.wikipedia.org/wiki/Black_hole | wiki:Black_hole
+🔄 Білесің бе? Уран өз осін «жатып» айналады: оның ось көлбеуі шамамен 98°. | https://en.wikipedia.org/wiki/Uranus | wiki:Uranus
+⭐ Білесің бе? Нейтрондық жұлдыздың кәмпит кесегіндей бөлігінің салмағы миллиардтаған тонна болуы мүмкін. | https://en.wikipedia.org/wiki/Neutron_star | wiki:Neutron_star
+🌍 Білесің бе? Жер Күнді айналып, секундына шамамен 30 км жылдамдықпен ұшады. | https://en.wikipedia.org/wiki/Earth | wiki:Earth
+
+# ---- Жануарлар мен өсімдіктер ----
+🐦 Білесің бе? Колибри — артқа қарай ұша алатын құс. Оның қанаты секундына ондаған рет қағады. | https://en.wikipedia.org/wiki/Hummingbird | wiki:Hummingbird
+🦒 Білесің бе? Жирафтың мойны ұзын болғанымен, оның мойын омыртқасы адамдағыдай 7-ақ. | https://en.wikipedia.org/wiki/Giraffe | wiki:Giraffe
+🐘 Білесің бе? Піл айнадан өзін таниды. Бұл — өзін-өзі тануға қабілетті аз жануардың бірі. | https://en.wikipedia.org/wiki/Elephant | wiki:Elephant
+🐝 Білесің бе? Аралар «би» арқылы бір-біріне гүлдің қай бағытта және қаншалықты алыс екенін айтады. | https://en.wikipedia.org/wiki/Waggle_dance | wiki:Waggle_dance
+🐋 Білесің бе? Көк кит — Жер бетінде болған ең ірі жануарлардың бірі. Ұзындығы 30 метрге дейін жетеді. | https://en.wikipedia.org/wiki/Blue_whale | wiki:Blue_whale
+🦈 Білесің бе? Гренландия акуласы 300 жылдан астам өмір сүруі мүмкін. Бұл — омыртқалылар арасындағы ең ұзақ өмір сүретіндердің бірі. | https://en.wikipedia.org/wiki/Greenland_shark | wiki:Greenland_shark
+🐻‍❄️ Білесің бе? Ақ аюдың терісі қара, ал оның жүні түссіз, мөлдір түтікше іспетті. | https://en.wikipedia.org/wiki/Polar_bear | wiki:Polar_bear
+🐴 Білесің бе? Жылқы тұрып ұйықтай алады: аяқтарындағы ерекше құрылым оған құламауға көмектеседі. | https://en.wikipedia.org/wiki/Horse | wiki:Horse
+🎋 Білесің бе? Кейбір бамбук түрлері тәулігіне бір метрге жуық өседі. Бұл — өсімдіктер арасындағы ең жылдам өсудің бірі. | https://en.wikipedia.org/wiki/Bamboo | wiki:Bamboo
+🍄 Білесің бе? АҚШ-тағы Орегонда өсетін бір саңырауқұлақ ағзасы бірнеше шаршы шақырымға жайылған: ол — Жердегі ең ірі тірі ағзалардың бірі. | https://en.wikipedia.org/wiki/Armillaria_ostoyae | wiki:Armillaria_ostoyae
+🐜 Білесің бе? Құмырсқа өз салмағынан 10–50 есе ауыр жүкті көтере алады. | https://en.wikipedia.org/wiki/Ant | wiki:Ant
+🐬 Білесің бе? Дельфиндер бір-бірін өзіне тән ысқырық дыбысымен, «есімімен» атайды. | https://en.wikipedia.org/wiki/Bottlenose_dolphin | wiki:Bottlenose_dolphin
+🐦‍⬛ Білесің бе? Қарғалар адамның жүзін есте сақтай алады және оны басқаларға «үйретеді». | https://en.wikipedia.org/wiki/Crow | wiki:Crow
+🦘 Білесің бе? Кенгуру артқа жүре алмайды. Сондықтан ол Австралия елтаңбасында алға ұмтылудың белгісі. | https://en.wikipedia.org/wiki/Kangaroo | wiki:Kangaroo
+🌷 Білесің бе? Қызғалдақтың отаны — Орталық Азия, оның ішінде Қазақстан тауларының етегі мен далалары. | https://en.wikipedia.org/wiki/Tulip | wiki:Tulip
+🍎 Білесің бе? Жабайы алманың (Malus sieversii) ата-тегі Қазақстанның Тянь-Шань тауларында өседі. Қазіргі алманың арғы тегі осы деп есептеледі. | https://en.wikipedia.org/wiki/Malus_sieversii | wiki:Malus_sieversii
+🦌 Білесің бе? Сайгактың мұрны ерекше: ол дала шаңын сүзіп, қыста ауаны жылытады. Бұл жануар Қазақстан даласында мекендейді. | https://en.wikipedia.org/wiki/Saiga_antelope | wiki:Saiga_antelope
+🦅 Білесің бе? Бүркітпен аңшылық — көшпенділердің ежелгі дәстүрі. Қазақ халқы оны бүгінге дейін сақтап келеді. | https://en.wikipedia.org/wiki/Eagle_hunting | wiki:Eagle_hunting
+🪽 Білесің бе? Альбатростың қанатының кеңдігі 3 метрден асады. Ол желмен көтеріліп, ұшуға аз күш жұмсайды. | https://en.wikipedia.org/wiki/Wandering_albatross | wiki:Wandering_albatross
+🐢 Білесің бе? Алып тасбақалар 150 жылдан астам өмір сүре алады. Олар құрлықтағы ең ұзақ өмір сүретін жануарлардың қатарында. | https://en.wikipedia.org/wiki/Giant_tortoise | wiki:Giant_tortoise
+🐫 Білесің бе? Түйе суды ішпей, бірнеше апта өмір сүре алады. Сондықтан ол шөл мен дала көшпенділерінің басты көмекшісі. | https://en.wikipedia.org/wiki/Camel | wiki:Camel
+🦋 Білесің бе? Монарх көбелегі қоныс аударғанда мыңдаған шақырым жол жүреді. | https://en.wikipedia.org/wiki/Monarch_butterfly | wiki:Monarch_butterfly
+🌲 Білесің бе? Жағалық секвойя 100 метрден асатын биіктікке жетеді. Бұл — Жердегі ең биік ағаштар. | https://en.wikipedia.org/wiki/Sequoia_sempervirens | wiki:Sequoia_sempervirens
+🍌 Білесің бе? Ботаникалық тұрғыдан банан — жидек, ал құлпынай жидек емес. | https://en.wikipedia.org/wiki/Banana | wiki:Banana
+🍉 Білесің бе? Қарбыздың шамамен 92%-ы судан тұрады. | https://en.wikipedia.org/wiki/Watermelon | wiki:Watermelon
+🍅 Білесің бе? Ботаникада қызанақ — жеміс (жидек). Бірақ тағам ретінде көкөніс деп есептеледі. | https://en.wikipedia.org/wiki/Tomato | wiki:Tomato
+
+# ---- Адам денесі ----
+🧠 Білесің бе? Адам миында шамамен 86 миллиард нейрон бар. | https://en.wikipedia.org/wiki/Human_brain | wiki:Human_brain
+🦴 Білесің бе? Ересек адамда 206 сүйек бар, ал жаңа туған нәрестеде шамамен 270. Өсе келе кейбіреуі бірігеді. | https://en.wikipedia.org/wiki/Human_skeleton | wiki:Human_skeleton
+❤️ Білесің бе? Адамның жүрегі тәулігіне шамамен 100 мың рет соғады. | https://en.wikipedia.org/wiki/Heart | wiki:Heart
+🧬 Білесің бе? Кез келген екі адамның ДНҚ-сы шамамен 99,9%-ға бірдей. | https://en.wikipedia.org/wiki/Human_genome | wiki:Human_genome
+🖐️ Білесің бе? Тері — адам денесіндегі ең үлкен мүше. | https://en.wikipedia.org/wiki/Human_skin | wiki:Human_skin
+🔬 Білесің бе? Адам денесінде шамамен 37 триллион жасуша бар деп бағаланады. | https://en.wikipedia.org/wiki/Cell_(biology) | wiki:Cell_(biology)
+🦷 Білесің бе? Тіс эмалі — адам денесіндегі ең қатты ұлпа. | https://en.wikipedia.org/wiki/Tooth_enamel | wiki:Tooth_enamel
+😴 Білесің бе? 1964 жылы американдық оқушы Рэнди Гарднер 11 күн (264 сағат) ұйықтамай тұрды. Бұл — белгілі ресми рекордтардың бірі. | https://en.wikipedia.org/wiki/Randy_Gardner_(record_holder) | wiki:Randy_Gardner_(record_holder)
+⚡ Білесің бе? Адам миы дененің салмағының шамамен 2%-ын құрағанымен, энергияның шамамен 20%-ын жұмсайды. | https://en.wikipedia.org/wiki/Human_brain | wiki:Human_brain
+🩸 Білесің бе? Қан топтарын (ABO) 1901 жылы Карл Ландштейнер ашты. Бұл ашылу қан құюды қауіпсіз етті. | https://en.wikipedia.org/wiki/ABO_blood_group_system | wiki:ABO_blood_group_system
+🧪 Білесің бе? 1953 жылы Уотсон мен Крик ДНҚ-ның қос спираль құрылымын сипаттады. | https://en.wikipedia.org/wiki/DNA | wiki:DNA
+💊 Білесің бе? Пенициллинді 1928 жылы Александр Флеминг кездейсоқ байқады: бұл — алғашқы антибиотик. | https://en.wikipedia.org/wiki/Penicillin | wiki:Penicillin
+
+# ---- Тарих ----
+🔺 Білесің бе? Хеопс пирамидасы шамамен 4500 жыл бұрын салынды және 3800 жылға жуық әлемдегі ең биік құрылыс болды. | https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza | wiki:Great_Pyramid_of_Giza
+👑 Білесің бе? Клеопатра өмір сүрген уақыт Хеопс пирамидасының салынуынан гөрі Ай бетіне қонуға жақынырақ. | https://en.wikipedia.org/wiki/Cleopatra | wiki:Cleopatra
+🎓 Білесің бе? Оксфорд университетінде оқыту ацтектер мемлекетінің негізі қаланбай тұрып басталған. | https://en.wikipedia.org/wiki/University_of_Oxford | wiki:University_of_Oxford
+♟️ Білесің бе? Шахмат ойынының арғы тегі — Үндістанда VI ғасырда пайда болған «чатуранга». | https://en.wikipedia.org/wiki/Chess | wiki:Chess
+🏅 Білесің бе? Ежелгі Олимпиада ойындары дәстүр бойынша б.з.д. 776 жылдан басталған деп саналады. | https://en.wikipedia.org/wiki/Ancient_Olympic_Games | wiki:Ancient_Olympic_Games
+📜 Білесің бе? Қағазды Қытайда ойлап тапқан: оның жетілдірілген әдісі б.з. 105 жылы Цай Лунмен байланыстырылады. | https://en.wikipedia.org/wiki/Paper | wiki:Paper
+📚 Білесің бе? Әл-Фарабиді «Екінші ұстаз» деп атаған: бірінші ұстаз — Аристотель. Ол Отырар аймағында туған деп есептеледі. | https://en.wikipedia.org/wiki/Al-Farabi | wiki:Al-Farabi
+🔢 Білесің бе? «Алгебра» сөзі Әл-Хорезмидің «әл-жабр» термині бар кітабының атынан шыққан. | https://en.wikipedia.org/wiki/Muhammad_ibn_Musa_al-Khwarizmi | wiki:Muhammad_ibn_Musa_al-Khwarizmi
+🏇 Білесің бе? Қазақ хандығы 1465 жылға жуық Керей мен Жәнібек сұлтандар тұсында құрылды. | https://en.wikipedia.org/wiki/Kazakh_Khanate | wiki:Kazakh_Khanate
+🐪 Білесің бе? Ұлы Жібек жолы Азия мен Еуропаны жалғаған: оның бойымен жібек қана емес, идея мен ғылым да таралды. | https://en.wikipedia.org/wiki/Silk_Road | wiki:Silk_Road
+🖨️ Білесің бе? Гутенберг XV ғасырдың ортасында қозғалмалы әріппен кітап басуды Еуропаға танытты. | https://en.wikipedia.org/wiki/Johannes_Gutenberg | wiki:Johannes_Gutenberg
+🚢 Білесің бе? «Титаник» 1912 жылы өзінің алғашқы рейсінде айсбергке соғылып суға батты. | https://en.wikipedia.org/wiki/Titanic | wiki:Titanic
+🕌 Білесің бе? Түркістандағы Қожа Ахмет Ясауи кесенесі ЮНЕСКО-ның Дүниежүзілік мұра тізіміне 2003 жылы енген. | https://en.wikipedia.org/wiki/Mausoleum_of_Khoja_Ahmed_Yasawi | wiki:Mausoleum_of_Khoja_Ahmed_Yasawi
+🪙 Білесің бе? Есік қорғанынан табылған «Алтын адам» — сақ дәуірінің жауынгер киімі, оны төрт мыңнан астам алтын бұйым әшекейлеген. | https://en.wikipedia.org/wiki/Issyk_kurgan | wiki:Issyk_kurgan
+🪨 Білесің бе? Орхон жазбалары — VIII ғасырдағы ең ежелгі түркі жазба ескерткіштерінің бірі. | https://en.wikipedia.org/wiki/Orkhon_inscriptions | wiki:Orkhon_inscriptions
+✍️ Білесің бе? Абай Құнанбайұлының «Қара сөздері» 45 сөзден тұрады. Онда ол халқына ой мен тәрбие жайлы кеңес береді. | https://en.wikipedia.org/wiki/Abai_Qunanbaiuly | wiki:Abai_Qunanbaiuly
+📖 Білесің бе? Мұхтар Әуезовтің «Абай жолы» — қазақ әдебиетіндегі ең ірі роман-эпопеялардың бірі. | https://en.wikipedia.org/wiki/Mukhtar_Auezov | wiki:Mukhtar_Auezov
+
+# ---- География ----
+🗺️ Білесің бе? Қазақстан — аумағы бойынша әлемдегі 9-шы ірі ел және теңізге шығуы жоқ елдердің ішіндегі ең үлкені. | https://en.wikipedia.org/wiki/Kazakhstan | wiki:Kazakhstan
+🌊 Білесің бе? Каспий — әлемдегі ең үлкен тұйық су айдыны. Оны «теңіз» дейміз, бірақ ол ең үлкен көл деп те саналады. | https://en.wikipedia.org/wiki/Caspian_Sea | wiki:Caspian_Sea
+💧 Білесің бе? Байкал — әлемдегі ең терең көл (шамамен 1640 м). Онда Жер бетіндегі тұщы судың шамамен бестен бірі бар. | https://en.wikipedia.org/wiki/Lake_Baikal | wiki:Lake_Baikal
+🏞️ Білесің бе? Балқаш көлінің бір бөлігі тұщы, екінші бөлігі тұзды. Бұл — әлемде сирек кездесетін құбылыс. | https://en.wikipedia.org/wiki/Lake_Balkhash | wiki:Lake_Balkhash
+🏜️ Білесің бе? Шарын шатқалының ұзындығы шамамен 154 км. Оның жартастары миллиондаған жыл бойы жел мен судың әсерінен түзілген. | https://en.wikipedia.org/wiki/Charyn_Canyon | wiki:Charyn_Canyon
+🌾 Білесің бе? XX ғасырда Арал теңізінің суы қатты тартылды. Бұл — адам әрекетінен болған ең ірі экологиялық апаттардың бірі. | https://en.wikipedia.org/wiki/Aral_Sea | wiki:Aral_Sea
+🏜️ Білесің бе? Сахара — әлемдегі ең үлкен ыстық шөл, ал ең үлкен шөл — Антарктида. | https://en.wikipedia.org/wiki/Sahara | wiki:Sahara
+🏛️ Білесің бе? Ватикан — әлемдегі ең кіші ел, ауданы 1 шаршы шақырымнан аз. | https://en.wikipedia.org/wiki/Vatican_City | wiki:Vatican_City
+🌐 Білесің бе? Жер бетінің шамамен 71%-ын су алып жатыр. | https://en.wikipedia.org/wiki/Earth | wiki:Earth
+🕳️ Білесің бе? Мариана шұңқыры — мұхиттың ең терең жері, тереңдігі шамамен 11 километр. | https://en.wikipedia.org/wiki/Mariana_Trench | wiki:Mariana_Trench
+🗾 Білесің бе? Жапония 6800-ден астам аралдан тұрады. | https://en.wikipedia.org/wiki/Japan | wiki:Japan
+🚤 Білесің бе? Венеция шамамен 118 кішкентай аралға салынған. | https://en.wikipedia.org/wiki/Venice | wiki:Venice
+⛸️ Білесің бе? Алматыдағы Медеу — әлемдегі ең биік таудағы мұз айдыны, теңіз деңгейінен шамамен 1700 м биіктікте. | https://en.wikipedia.org/wiki/Medeu | wiki:Medeu
+⚛️ Білесің бе? Қазақстан — әлемдегі ең көп уран өндіретін елдердің бірі, көп жылдан бері алдыңғы орында. | https://en.wikipedia.org/wiki/Uranium_mining_in_Kazakhstan | wiki:Kazakhstan
+🏔️ Білесің бе? Тамғалы петроглифтері — Алматы облысындағы қола дәуіріне жататын тас суреттері; олар ЮНЕСКО-ның мұра тізімінде. | https://en.wikipedia.org/wiki/Tamgaly | wiki:Tamgaly
+👥 Білесің бе? Қазақстанда 130-дан астам этнос өкілдері тұрады. | https://en.wikipedia.org/wiki/Demographics_of_Kazakhstan | wiki:Demographics_of_Kazakhstan
+
+# ---- Ғылым және технология ----
+💧 Білесің бе? Су 4 °C-та ең тығыз болады. Сондықтан мұз суда жүзеді, ал су қыста түбінен қатпайды. | https://en.wikipedia.org/wiki/Properties_of_water | wiki:Water
+⚡ Білесің бе? Найзағай шамамен 30 000 К-ге дейін қызады. Бұл Күн бетінен шамамен 5 есе ыстық. | https://en.wikipedia.org/wiki/Lightning | wiki:Lightning
+🔊 Білесің бе? Дыбыс ауада шамамен 343 м/с жылдамдықпен таралады. Ал ғарышта, вакуумда, ол таралмайды. | https://en.wikipedia.org/wiki/Speed_of_sound | wiki:Speed_of_sound
+💡 Білесің бе? Жарық вакуумда секундына шамамен 300 000 км жүреді. Ештеңе жарықтан жылдам қозғала алмайды. | https://en.wikipedia.org/wiki/Speed_of_light | wiki:Speed_of_light
+💎 Білесің бе? Алмаз бен графит те таза көміртектен тұрады. Айырмасы — атомдардың орналасуында. | https://en.wikipedia.org/wiki/Diamond | wiki:Diamond
+🌐 Білесің бе? Тим Бернерс-Ли 1989 жылы Дүниежүзілік желі (WWW) идеясын ұсынды. | https://en.wikipedia.org/wiki/Tim_Berners-Lee | wiki:Tim_Berners-Lee
+🌈 Білесің бе? Ақ жарық призмадан өткенде кемпірқосақ түстеріне жіктеледі. Мұны Исаак Ньютон тәжірибемен көрсетті. | https://en.wikipedia.org/wiki/Dispersion_(optics) | wiki:Dispersion_(optics)
+🎈 Білесің бе? Сутегі — ең жеңіл элемент әрі ғаламдағы ең көп таралған элемент. | https://en.wikipedia.org/wiki/Hydrogen | wiki:Hydrogen
+📱 Білесің бе? QR-кодты 1994 жылы жапондық Denso Wave компаниясы ойлап тапқан. | https://en.wikipedia.org/wiki/QR_code | wiki:QR_code
+🧲 Білесің бе? Жер — үлкен магнит: компас стрелкасы соның магнит өрісіне бағытталады. | https://en.wikipedia.org/wiki/Earth%27s_magnetic_field | wiki:Earth's_magnetic_field
+🌱 Білесің бе? Өсімдіктер фотосинтез кезінде күн сәулесін, суды және көмірқышқыл газын қолданып, оттегін бөледі. | https://en.wikipedia.org/wiki/Photosynthesis | wiki:Photosynthesis
+
+# ---- Мәдениет және тағам ----
+🍫 Білесің бе? Шоколад какао ағашының дәнінен жасалады. Какаоны алғашқы болып Орталық Америка халықтары қолданған. | https://en.wikipedia.org/wiki/Chocolate | wiki:Chocolate
+☕ Білесің бе? Кофенің отаны — Эфиопия аймағы деп саналады. Сол жерден ол бүкіл әлемге тарады. | https://en.wikipedia.org/wiki/Coffee | wiki:Coffee
+🍵 Білесің бе? Шайдың отаны — Қытайдың оңтүстік-батысы. Ол әлемде судан кейінгі ең көп ішілетін сусындардың бірі. | https://en.wikipedia.org/wiki/Tea | wiki:Tea
+🥛 Білесің бе? Қымыз — бие сүтінен ашытып жасалатын қазақтың ұлттық сусыны. | https://en.wikipedia.org/wiki/Kumis | wiki:Kumis
+🍲 Білесің бе? «Бесбармақ» атауы «бес саусақ» дегенді білдіреді: оны дәстүр бойынша қолмен жейді. | https://en.wikipedia.org/wiki/Beshbarmak | wiki:Beshbarmak
+🎻 Білесің бе? Домбыра — қазақтың екі ішекті ұлттық аспабы. | https://en.wikipedia.org/wiki/Dombra | wiki:Dombra
+🌸 Білесің бе? Наурыз — көктем мен жаңа жылдың мейрамы. Оның мәдени дәстүрі ЮНЕСКО-ның тізіміне 2009 жылы енген. | https://en.wikipedia.org/wiki/Nowruz | wiki:Nowruz
+🧵 Білесің бе? Жібек матасын алғаш Қытайда өндірген, оның құпиясы ғасырлар бойы сақталған. | https://en.wikipedia.org/wiki/Silk | wiki:Silk
+
+# ---- Қосымша ----
+🌋 Білесің бе? Жер бетіндегі белсенді жанартаулардың көбі «Отты сақина» деп аталатын Тынық мұхитты айнала орналасқан аймақта. | https://en.wikipedia.org/wiki/Ring_of_Fire | wiki:Ring_of_Fire
+🐙 Білесің бе? Балықтар арасында теңіз атының аталығы төлді өзі көтеріп жүреді: ұрпақты «туатын» аталық болады. | https://en.wikipedia.org/wiki/Seahorse | wiki:Seahorse
+🎹 Білесің бе? Классикалық фортепианода 88 перне бар: 52 ақ және 36 қара. | https://en.wikipedia.org/wiki/Piano | wiki:Piano
